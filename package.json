@@ -1,0 +1,1 @@
+{"description":"FadLab — viral AI photo tools. Standalone deployable build (static frontend + Vercel serverless API).","engines":{"node":">=18"},"name":"fadlab-public","private":true,"scripts":{"dev":"node server.js","start":"node server.js"},"version":"1.0.0"}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FadLab — Turn One Photo Into Today's Viral Trend</title>
+<meta name="description" content="Upload one photo. FadLab's AI turns you into an action figure, anime hero, movie poster star and more. Free to try — HD unlocks from AED 9.">
+<meta name="theme-color" content="#0a0a14">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="logo" href="#/">Fad<span>Lab</span></a>
+  <div class="topbar-right">
+    <span class="credits-pill" id="creditsPill" title="Your credits">⚡ <b id="creditsCount">3</b> free</span>
+    <button class="btn btn-small btn-ghost" id="buyBtnTop">Get credits</button>
+  </div>
+</header>
+
+<main id="app"><!-- views render here --></main>
+
+<!-- Sticky bottom action bar (mobile-first conversion bar) -->
+<div class="stickybar" id="stickyBar">
+  <div class="stickybar-text"><strong>Make yours in 30 seconds</strong><span>Free to try · No sign-up</span></div>
+  <button class="btn btn-cta" data-goto-first-tool>Start free →</button>
+</div>
+
+<!-- Pricing / checkout modal -->
+<div class="modal-backdrop" id="pricingModal" hidden>
+  <div class="modal">
+    <button class="modal-close" id="pricingClose" aria-label="Close">✕</button>
+    <h2>Unlock HD — no watermark</h2>
+    <p class="modal-sub">Pay once with PayPal. Credits land instantly.</p>
+    <div class="plans">
+      <button class="plan" data-plan="unlock">
+        <span class="plan-name">Single HD Unlock</span>
+        <span class="plan-price">AED 9</span>
+        <span class="plan-note">Unlock 1 creation, full HD, no watermark</span>
+      </button>
+      <button class="plan plan-featured" data-plan="pack">
+        <span class="plan-badge">Best value</span>
+        <span class="plan-name">20 Credits Pack</span>
+        <span class="plan-price">AED 29</span>
+        <span class="plan-note">20 HD unlocks — AED 1.45 each</span>
+      </button>
+      <button class="plan" data-plan="pro">
+        <span class="plan-name">Pro — 30 days</span>
+        <span class="plan-price">AED 39</span>
+        <span class="plan-note">Unlimited HD unlocks for 30 days</span>
+      </button>
+    </div>
+    <div id="paypalArea" class="paypal-area">
+      <p class="paypal-hint" id="paypalHint">Pick a plan above — PayPal buttons appear here.</p>
+      <div id="paypalButtons"></div>
+      <p class="paypal-status" id="paypalStatus"></p>
+    </div>
+    <p class="fineprint">Prices in AED. If PayPal can't settle AED for your account, checkout automatically switches to the USD equivalent shown by PayPal. Digital goods, delivered instantly in-app.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

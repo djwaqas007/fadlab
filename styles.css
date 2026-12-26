@@ -122,7 +122,22 @@ footer{color:var(--muted);text-align:center;font-size:13.5px;padding:38px 18px 1
 .share-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .share-row a,.share-row button{flex:1;min-width:120px;text-align:center;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:11px;font-weight:700;font-size:14.5px;text-decoration:none}
 
+/* Tool inputs (Thumbnail Maker title/style, AI Voice text/voice) */
+.tool-inputs{margin-top:24px;display:grid;gap:14px}
+.fld{display:grid;gap:7px}
+.fld>span{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.fld input[type=text],.fld select,.fld textarea{background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 14px;font-size:16px;font-family:inherit;width:100%}
+.fld textarea{min-height:130px;resize:vertical;line-height:1.55}
+.fld input[type=text]:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--pink)}
+.char-count{font-size:12.5px;color:var(--muted);text-align:right}
+.frame video{width:100%;height:auto;display:block;border-radius:12px;background:#000}
+.frame audio{width:100%;display:block}
+
 /* Modal */
+/* The `hidden` attribute's UA `display:none` loses to the author `display:flex`
+   on .modal-backdrop below, so without this rule toggling `hidden` in JS
+   (openPricing/closePricing) had no visual effect and the modal never closed.
+   This guard restores `hidden` semantics for every element that uses it. */
 [hidden]{display:none!important}
 .modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(4,4,10,.78);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:0}
 @media(min-width:640px){.modal-backdrop{align-items:center;padding:20px}}

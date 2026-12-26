@@ -5,18 +5,32 @@ photo-tools web app. It has **no dependency on Muse / Muse artifacts** — deplo
 this folder to Vercel (or any host that serves static files + Node serverless
 functions) and it runs on its own.
 
-**The six tools:** AI Action Figure · Anime Hero · Cartoon Me · Chibi Avatar ·
-Movie Poster · AI Roast Me. A visitor uploads one photo, the AI recreates them
-in the style. Free creations carry a FadLab watermark and are downscaled;
-paid HD no-watermark unlocks are sold through PayPal.
+**The tools (18):** AI Pro Headshot · AI Action Figure · Hug My Younger Self ·
+AI Baby Generator · 90s Yearbook · Pixar Me · Old Money Portrait · Magazine
+Cover Star · Mini-Me · AI Thumbnail Maker · Anime Hero · Cartoon Me · Chibi
+Avatar · Movie Poster · AI Roast Me · AI Hug Video · AI Baby Dance Video ·
+AI Voice (Text to Audio). A visitor uploads one photo (two for Hug My Younger
+Self / Baby Generator), the AI recreates them in the style. Free creations
+carry a FadLab watermark and are downscaled; paid HD no-watermark unlocks are
+sold through PayPal. Video tools render free at 480p / HD at 720p
+(`wan-video/wan-2.5-i2v`, ~$0.25 / ~$0.50 per 5s clip). Two-photo tools route
+to a multi-image model (`google/nano-banana`, `image_input` array) because
+the default image model accepts a single input image. The Thumbnail Maker
+never asks the image model for text — the user's exact title is composited
+onto the result in the browser (canvas). AI Voice uses
+`minimax/speech-02-turbo` (free up to 500 characters, credits/Pro up to
+5,000).
 
-**Pricing (PayPal, AED with USD fallback):**
+**Pricing (PayPal, USD only):**
 
-| Plan | AED | USD fallback | What it grants |
-|---|---|---|---|
-| Single HD Unlock | 9 | 2.45 | 1 HD unlock credit |
-| 20 Credits Pack | 29 | 7.90 | 20 HD unlock credits |
-| Pro — 30 days | 39 | 10.62 | Unlimited unlocks for 30 days |
+| Plan | USD | What it grants |
+|---|---|---|
+| Single HD Unlock | 2.99 | 1 HD unlock credit |
+| 20 Credits Pack | 7.99 | 20 HD unlock credits |
+| Pro — 30 days | 9.99 | Unlimited unlocks for 30 days |
+
+(Historical note: pricing was originally AED 9 / 29 / 39 with a USD fallback;
+the owner switched to USD-only pricing above in December 2026.)
 
 New visitors get **3 free creations**. Credits/unlock state is stored in the
 visitor's browser (`localStorage`) — there is no account system in this build.
@@ -173,9 +187,8 @@ moment the owner-only secret is in place:
    `501 { code: "VERIFY_NOT_CONFIGURED" }` so nothing can silently depend
    on an unconfigured check.
 
-Also still to verify with a real first live payment: that this PayPal
-account settles **AED**; if it doesn't, the checkout already falls back to
-the USD equivalents in the pricing table automatically at SDK level.
+Also still to verify with a real first live payment: that PayPal captures
+and settles the USD amounts in the pricing table as expected.
 
 ---
 

@@ -13,9 +13,9 @@
 /* ---------------- Config ---------------- */
 const PAYPAL_CLIENT_ID = "BAABKRAqUm0u1DfeU9SXBUWU8MsJOtpyFxCR4xeTilGItT_sE8IEq8kVmygJwbrI8hnaNW7_UV4qNAmsUI"; // public identifier, safe in client code
 const PLANS = {
-  unlock: { label: "Single HD Unlock", aed: 9,  usd: 2.45 },
-  pack:   { label: "20 Credits Pack",  aed: 29, usd: 7.90 },
-  pro:    { label: "Pro — 30 days",    aed: 39, usd: 10.62 }
+  unlock: { label: "Single HD Unlock", usd: 2.99 },
+  pack:   { label: "20 Credits Pack",  usd: 7.99 },
+  pro:    { label: "Pro — 30 days",    usd: 9.99 }
 };
 const FREE_CREDITS = 3;        // free creations for a new visitor
 const FREE_MAX_PX = 720;       // free results are downscaled to this width
@@ -93,9 +93,63 @@ function fillAdSlots() {
 }
 
 const TOOLS = [
+  { id: "pro-headshot", emoji: "💼", name: "AI Pro Headshot", trend: "Most searched",
+    hook: "A studio headshot for LinkedIn & your CV, from one selfie.",
+    prompt: "Transform the person in this photo into a professional corporate studio headshot: neutral grey studio background, soft professional studio lighting, smart business attire (dark blazer and shirt), confident natural expression, LinkedIn and CV ready, photorealistic, keep the face recognisable and true to the person." },
   { id: "action-figure", emoji: "🦸", name: "AI Action Figure", trend: "Trending #1",
     hook: "You, as a collectible action figure in the box.",
     prompt: "Turn the person in this photo into a premium collectible action figure inside retail toy packaging, studio product lighting, ultra detailed, keep the face recognisable." },
+  { id: "hug-younger-self", emoji: "🤗", name: "Hug My Younger Self", trend: "Viral", twoPhotos: true,
+    secondLabel: "Your childhood photo", secondHook: "Add a photo of you as a child.",
+    hook: "You today, hugging you as a kid. Bring tissues.",
+    prompt: "Create a warm, nostalgic polaroid-style photograph of the adult in the first input image warmly hugging the child in the second input image — the same person as a young child. Soft warm light, gentle smiles, tender family moment, both faces clearly recognisable as the same person at two different ages, photorealistic." },
+  { id: "future-baby", emoji: "👶", name: "AI Baby Generator", trend: "Hot", twoPhotos: true,
+    secondLabel: "Partner's photo", secondHook: "Add the other parent's photo.",
+    hook: "What would your baby look like? Find out.",
+    prompt: "Create a photorealistic portrait of the baby the two people in the two input photos might have together: a cute newborn baby naturally blending both parents' features and skin tones, soft studio light, cream blanket, gentle expression, photorealistic." },
+  { id: "yearbook-90s", emoji: "🎓", name: "90s Yearbook", trend: null,
+    hook: "Your 1990s school yearbook portrait, laser backdrop and all.",
+    prompt: "Turn the person in this photo into a 1990s school yearbook portrait: mottled blue-grey laser-style studio backdrop, period 1990s hairstyle and outfit (denim or plaid), soft studio lighting, slightly faded film print look, classic yearbook framing, keep the face recognisable." },
+  { id: "pixar-me", emoji: "🌟", name: "Pixar Me", trend: null,
+    hook: "You, as a big-screen 3D animation star.",
+    prompt: "Turn the person in this photo into a Pixar-style 3D animated character portrait: big expressive eyes, smooth stylised 3D rendering, warm cinematic lighting, playful colourful background, keep the face recognisable as the same person." },
+  { id: "old-money", emoji: "💎", name: "Old Money Portrait", trend: null,
+    hook: "Quiet luxury. Timeless, elegant, expensive-looking you.",
+    prompt: "Turn the person in this photo into an elegant 'old money' aesthetic portrait: classic tailored neutral-toned outfit, refined countryside manor or wood-panelled library setting, soft natural light, understated luxury, timeless and tasteful, keep the face recognisable." },
+  { id: "magazine-cover", emoji: "📰", name: "Magazine Cover Star", trend: null,
+    hook: "Cover star energy — glamour shot, your name in lights.",
+    prompt: "Put the person in this photo on the cover of a glossy lifestyle magazine as the star: glamorous studio lighting, stylish outfit, bold cover composition with clean empty space at the top of the frame, absolutely no text, letters or logos in the image, keep the face recognisable." },
+  { id: "mini-me", emoji: "🤏", name: "Mini-Me", trend: null,
+    hook: "A tiny chibi you, sitting on your own shoulder.",
+    prompt: "Create a fun photorealistic photo of the person in this photo with a tiny chibi version of themselves sitting on their own shoulder: the mini version has a big head, tiny body, and the same face and outfit, the person smiling at their mini-me, bright natural light, keep both faces recognisable." },
+  { id: "thumbnail-maker", emoji: "🖼️", name: "AI Thumbnail Maker", trend: "New", needsTitle: true,
+    hook: "A click-magnet YouTube thumbnail with YOUR title on it.",
+    /* NOTE: the model is told to produce NO text — image models garble
+       lettering. The exact title the user typed is composited onto the
+       result in renderResult() (canvas), so it is always spelled right. */
+    prompt: "Turn the photo into a bold YouTube thumbnail scene: the person as a dramatic cut-out style subject on one side with an exaggerated expressive reaction, vibrant saturated colours, dramatic high-contrast background, strong rim lighting, clean empty space on the other side for big title text, absolutely no text, letters, words or logos in the image, keep the face recognisable.",
+    styleOptions: [
+      { id: "shocked", label: "😱 Shocked / Excited", prompt: "Style: shocked and excited reaction — wide eyes, open mouth, hands near the face, explosive colourful background with light rays." },
+      { id: "gaming", label: "🎮 Gaming", prompt: "Style: gaming — neon-lit gaming room background, RGB glow, electric blue and purple palette, high energy." },
+      { id: "money", label: "💰 Business / Money", prompt: "Style: business and money — confident expression, city skyline with rising chart shapes in the background, gold and green accents, luxury feel." },
+      { id: "vlog", label: "📹 Vlog", prompt: "Style: vlog — bright lifestyle background, travel and daily-life energy, warm sunlight, cheerful inviting mood." }
+    ] },
+  { id: "hug-video", emoji: "🎬", name: "AI Hug Video", trend: "New", type: "video",
+    uploadNote: "Tip: use one photo that already includes both people — the video animates that photo.",
+    hook: "Your photo comes alive: a warm, real hug in motion.",
+    prompt: "The people in the photo turn toward each other and share a warm, natural hug, smiling with gentle realistic motion, soft camera movement, photorealistic video." },
+  { id: "baby-dance", emoji: "💃", name: "AI Baby Dance Video", trend: "New", type: "video",
+    hook: "Your baby photo, dancing. Maximum cute, maximum shares.",
+    prompt: "The baby in the photo dances happily to an upbeat rhythm: bouncing gently, waving arms and giggling, cute and joyful, soft camera movement, photorealistic video." },
+  { id: "ai-voice", emoji: "🎙️", name: "AI Voice (Text to Audio)", trend: "New", type: "tts",
+    hook: "Type it — hear it spoken in a natural AI voice. MP3 download included.",
+    freeChars: 500, maxChars: 5000,
+    voices: [
+      { id: "Wise_Woman", label: "Wise Woman · female" },
+      { id: "Deep_Voice_Man", label: "Deep Voice Man · male" },
+      { id: "Calm_Woman", label: "Calm Woman · female" },
+      { id: "Casual_Guy", label: "Casual Guy · male" }
+    ] },
   { id: "anime-hero", emoji: "⚔️", name: "Anime Hero", trend: "Hot",
     hook: "Your anime protagonist era starts now.",
     prompt: "Reimagine the person in this photo as a shonen anime hero, dynamic pose, dramatic energy aura, cinematic anime film still, keep the face recognisable." },
@@ -181,10 +235,10 @@ function homeView() {
     <section class="hero">
       <span class="kicker">🔥 The trend lab — new fad every day</span>
       <h1>One photo in.<br><span class="grad">A viral version of you</span> out.</h1>
-      <p>Upload a single selfie and FadLab's AI turns you into an action figure, anime hero, movie-poster star and more. Free to try — HD unlocks from AED 9.</p>
+      <p>Upload a single selfie and FadLab's AI turns you into an action figure, anime hero, movie-poster star and more. Free to try — HD unlocks from $2.99.</p>
       <button class="btn btn-cta btn-big" style="max-width:420px" data-goto-first-tool>✨ Create mine free</button>
       <div class="hero-stats">
-        <div class="stat"><b>6</b>viral tools</div>
+        <div class="stat"><b>${TOOLS.length}</b>viral tools</div>
         <div class="stat"><b>~30 sec</b>per creation</div>
         <div class="stat"><b>Free</b>to try, watermark on free</div>
       </div>
@@ -201,13 +255,13 @@ function homeView() {
     </section>
     ${adSlotHTML("home")}
     <h2 class="section-title">Pick your fad</h2>
-    <p class="section-sub">Every tool works from the same single photo.</p>
+    <p class="section-sub">Most tools work from a single photo — a couple ask for two (they say so on the tool page).</p>
     <div class="grid">${cards}</div>
     <h2 class="section-title">How it works</h2>
     <div class="how">
       <div class="step"><b>1. Upload one photo</b><p>A clear selfie works best. Your photo is sent to the AI engine to create your result — nothing is posted anywhere.</p></div>
       <div class="step"><b>2. Get your creation free</b><p>Free results carry a small FadLab watermark and are web-resolution. Share them anywhere.</p></div>
-      <div class="step"><b>3. Unlock HD from AED 9</b><p>Pay with PayPal to remove the watermark and download full HD. Credits pack: AED 29 for 20. Pro: AED 39 for 30 days.</p></div>
+      <div class="step"><b>3. Unlock HD from $2.99</b><p>Pay with PayPal to remove the watermark and download full HD. Credits pack: $7.99 for 20. Pro: $9.99 for 30 days.</p></div>
     </div>
     ${adSlotHTML("footer")}
     <footer>FadLab · fadlab.vip<br>Free creations include a FadLab watermark. AI results are artistic interpretations, generated on demand.</footer>`;
@@ -223,7 +277,7 @@ function toolView(tool) {
     <section class="tool-head">
       <a class="back" href="#/">← All tools</a>
       <h1><span class="emoji">${tool.emoji}</span>${tool.name}</h1>
-      <p>${tool.hook} Upload one clear photo to start.</p>
+      <p>${tool.hook} Upload ${tool.twoPhotos ? "two clear photos" : "one clear photo"} to start.${tool.uploadNote ? " " + tool.uploadNote : ""}</p>
     </section>
     <div class="dropzone" id="dropzone">
       <div class="dz-emoji">📤</div>
@@ -231,9 +285,26 @@ function toolView(tool) {
       <p>JPG or PNG · A clear, front-facing photo works best</p>
       <input type="file" id="fileInput" accept="image/*" hidden>
     </div>
+    ${tool.twoPhotos ? `
+    <div class="dropzone" id="dropzone2">
+      <div class="dz-emoji">📤</div>
+      <h3>${tool.secondLabel || "Second photo"}</h3>
+      <p>${tool.secondHook || "Add the second photo."} JPG or PNG · Clear and front-facing works best</p>
+      <input type="file" id="fileInput2" accept="image/*" hidden>
+    </div>` : ""}
+    ${tool.needsTitle ? `
+    <div class="tool-inputs">
+      <label class="fld"><span>Your thumbnail title — drawn on the image exactly as typed</span>
+        <input type="text" id="thumbTitle" maxlength="40" placeholder="e.g. I TRIED IT FOR 30 DAYS!" autocomplete="off">
+      </label>
+      <label class="fld"><span>Style</span>
+        <select id="thumbStyle">${tool.styleOptions.map(o => `<option value="${o.id}">${o.label}</option>`).join("")}</select>
+      </label>
+    </div>` : ""}
     <div class="preview-wrap" id="previewWrap">
       <div class="preview-grid">
         <div class="frame"><h4>Your photo</h4><div class="imgbox"><img id="srcImg" alt="Your uploaded photo"></div></div>
+        ${tool.twoPhotos ? `<div class="frame"><h4>${tool.secondLabel || "Second photo"}</h4><div class="imgbox"><img id="srcImg2" alt="Your second uploaded photo"></div></div>` : ""}
         <div class="frame"><h4>Your FadLab creation</h4>
           <div class="imgbox" id="resultBox"><div class="placeholder" id="resultPlaceholder">Hit “Create” and watch this space…</div></div>
           <div class="progress" id="progress"><i></i></div>
@@ -265,6 +336,7 @@ function bindStartButtons() {
 
 /* ---------------- Tool logic ---------------- */
 function bindTool(tool) {
+  const isVideo = tool.type === "video";
   const dz = document.getElementById("dropzone");
   const input = document.getElementById("fileInput");
   const wrap = document.getElementById("previewWrap");
@@ -276,8 +348,12 @@ function bindTool(tool) {
   const downloadBtn = document.getElementById("downloadBtn");
   const shareRow = document.getElementById("shareRow");
   let sourceDataUrl = null;      // shrunk upload
+  let sourceDataUrl2 = null;     // second shrunk upload (two-photo tools only)
   let resultImageUrl = null;     // clean AI result (URL or data URL)
   let creationId = null;         // id for this creation's unlock state
+  let thumbTitle = "";           // thumbnail-maker: exact user title, composited client-side
+  let effectivePrompt = tool.prompt; // thumbnail-maker appends the chosen style preset
+  let resultVideoUrl = null;     // video tools: direct MP4 URL from the API
 
   dz.addEventListener("click", () => input.click());
   ["dragover", "dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => {
@@ -292,8 +368,68 @@ function bindTool(tool) {
     sourceDataUrl = await shrinkDataURL(await fileToDataURL(file), 1024);
     srcImg.src = sourceDataUrl;
     wrap.style.display = "block";
-    status.textContent = "Photo ready — hit Create.";
+    status.textContent = tool.twoPhotos && !sourceDataUrl2
+      ? "First photo ready — add the second photo below it, then hit Create."
+      : "Photo ready — hit Create.";
     status.className = "status-line";
+  }
+
+  /* Second upload — only rendered for two-photo tools (hug-younger-self,
+     future-baby). Both photos are sent to the API; see api/generate.js for
+     how the two images are passed to the model. */
+  const dz2 = document.getElementById("dropzone2");
+  if (dz2) {
+    const input2 = document.getElementById("fileInput2");
+    const srcImg2 = document.getElementById("srcImg2");
+    dz2.addEventListener("click", () => input2.click());
+    ["dragover", "dragleave", "drop"].forEach(ev => dz2.addEventListener(ev, e => {
+      e.preventDefault();
+      dz2.classList.toggle("drag", ev === "dragover");
+      if (ev === "drop" && e.dataTransfer.files[0]) setPhoto2(e.dataTransfer.files[0]);
+    }));
+    input2.addEventListener("change", () => input2.files[0] && setPhoto2(input2.files[0]));
+    async function setPhoto2(file) {
+      if (!file.type.startsWith("image/")) { toast("Please choose an image file."); return; }
+      sourceDataUrl2 = await shrinkDataURL(await fileToDataURL(file), 1024);
+      srcImg2.src = sourceDataUrl2;
+      wrap.style.display = "block";
+      status.textContent = sourceDataUrl ? "Both photos ready — hit Create." : "Second photo ready — add your photo too, then hit Create.";
+      status.className = "status-line";
+    }
+  }
+
+  /* Video tools: POST to the same endpoint with type:"video". The free
+     tier is generated at 480p and HD at 720p (server-side — see
+     api/generate.js), so the free file is never the full-quality one;
+     there is no client-side video watermarking. Throws on failure so the
+     caller's catch refunds the creation credit. */
+  async function runVideoGeneration(quality) {
+    status.textContent = "AI is animating your photo — video takes a few minutes. Keep this page open.";
+    status.className = "status-line";
+    const r = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tool: tool.id, type: "video", prompt: tool.prompt, image: sourceDataUrl, quality })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 503 && data.code === "AI_NOT_CONFIGURED") {
+      const e = new Error("AI_NOT_CONFIGURED"); e.code = "AI_NOT_CONFIGURED"; throw e;
+    }
+    if (!r.ok) throw new Error(data.error || ("Request failed (" + r.status + ")"));
+    if (!data.video) throw new Error("The AI returned no video. Please try again.");
+    resultVideoUrl = data.video;
+    const box = document.getElementById("resultBox");
+    box.innerHTML = "";
+    const v = document.createElement("video");
+    v.controls = true; v.playsInline = true; v.src = resultVideoUrl;
+    box.appendChild(v);
+    const hd = quality === "hd";
+    status.textContent = hd
+      ? "✅ HD video ready — download your 720p clip."
+      : "✅ Done! Free video is 480p — unlock to re-render it in 720p HD.";
+    status.className = "status-line ok";
+    unlockBtn.style.display = hd ? "none" : "inline-flex";
+    downloadBtn.style.display = "inline-flex";
   }
 
   function canAfford() { return isPro() || state.credits > 0 || state.freeLeft > 0; }
@@ -311,6 +447,15 @@ function bindTool(tool) {
 
   createBtn.addEventListener("click", async () => {
     if (!sourceDataUrl) { toast("Add a photo first 📸"); return; }
+    if (tool.twoPhotos && !sourceDataUrl2) { toast("This tool needs both photos 📸📸"); return; }
+    if (tool.needsTitle) {
+      const t = document.getElementById("thumbTitle").value.trim();
+      if (!t) { toast("Type your thumbnail title first ✍️"); return; }
+      thumbTitle = t;
+      const sel = document.getElementById("thumbStyle");
+      const opt = tool.styleOptions.find(o => o.id === sel.value) || tool.styleOptions[0];
+      effectivePrompt = tool.prompt + " " + opt.prompt;
+    }
     if (!canAfford()) { openPricing(); toast("You're out of free creations — grab credits to keep going."); return; }
     const kind = spend();
     creationId = "c_" + Date.now().toString(36);
@@ -319,10 +464,13 @@ function bindTool(tool) {
     status.textContent = "AI is working on your photo — usually under a minute.";
     status.className = "status-line";
     try {
+      if (isVideo) {
+        await runVideoGeneration(isPro() ? "hd" : "free");
+      } else {
       const r = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tool: tool.id, prompt: tool.prompt, image: sourceDataUrl })
+        body: JSON.stringify({ tool: tool.id, prompt: effectivePrompt, image: sourceDataUrl, image2: sourceDataUrl2 || undefined })
       });
       const data = await r.json().catch(() => ({}));
       if (r.status === 503 && data.code === "AI_NOT_CONFIGURED") {
@@ -342,14 +490,20 @@ function bindTool(tool) {
         if (!data.image) throw new Error("The AI returned no image. Please try again.");
         await showResult(data.image);
       }
+      }
       shareRow.style.display = "flex";
       const resultAd = document.getElementById("resultAd");
       if (resultAd) resultAd.style.display = "block";
       wireShare(tool);
     } catch (err) {
       refund(kind);
-      status.textContent = "Something went wrong: " + err.message + " Your credit was refunded.";
-      status.className = "status-line error";
+      if (err.code === "AI_NOT_CONFIGURED") {
+        status.innerHTML = "⚠ <b>AI engine not configured yet.</b> The site owner still needs to connect the AI service (server API key). Your credit was refunded — please check back soon.";
+        status.className = "status-line error";
+      } else {
+        status.textContent = "Something went wrong: " + err.message + " Your credit was refunded.";
+        status.className = "status-line error";
+      }
     } finally {
       progress.style.display = "none";
       createBtn.disabled = false; createBtn.textContent = "✨ Create again";
@@ -374,11 +528,22 @@ function bindTool(tool) {
     img.crossOrigin = "anonymous";
     await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = resultImageUrl; });
     const unlocked = isPro() || state.unlocked[creationId];
-    const scale = unlocked ? 1 : Math.min(1, FREE_MAX_PX / img.width);
+    const isThumb = tool.id === "thumbnail-maker";
     const c = document.createElement("canvas");
-    c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
     const ctx = c.getContext("2d");
-    ctx.drawImage(img, 0, 0, c.width, c.height);
+    if (isThumb) {
+      /* YouTube thumbnails are 16:9 — cover-crop the AI scene to 1280x720
+         (HD) or 720x405 (free, same downscale rule as other tools). */
+      const outW = unlocked ? 1280 : FREE_MAX_PX;
+      c.width = outW; c.height = Math.round(outW * 9 / 16);
+      const s = Math.max(c.width / img.width, c.height / img.height);
+      const sw = c.width / s, sh = c.height / s;
+      ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, c.width, c.height);
+    } else {
+      const scale = unlocked ? 1 : Math.min(1, FREE_MAX_PX / img.width);
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+    }
     if (!unlocked) {
       ctx.save();
       ctx.rotate(-0.32);
@@ -398,18 +563,88 @@ function bindTool(tool) {
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText("FadLab", c.width - bw / 2 - 12, c.height - bh / 2 - 11);
     }
+    if (isThumb && thumbTitle) drawThumbTitle(ctx, c, thumbTitle);
     box.innerHTML = ""; box.appendChild(c);
     renderResult._canvas = c;
   }
 
-  unlockBtn.addEventListener("click", () => {
+  /* Thumbnail Maker: draw the user's EXACT title text on the canvas —
+     heavy weight, thick dark stroke, drop shadow, slight tilt, wrapped to
+     up to 3 lines and auto-shrunk to fit. The AI never renders the words,
+     so the title can never be misspelled by the model. */
+  function drawThumbTitle(ctx, c, rawTitle) {
+    const words = rawTitle.toUpperCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return;
+    const maxW = c.width * 0.92, margin = c.width * 0.045;
+    let fontPx = Math.round(c.width / 7.5);
+    let lines = [];
+    const wrap = px => {
+      ctx.font = "900 " + px + "px 'Arial Black', system-ui, sans-serif";
+      const out = []; let line = "";
+      for (const w of words) {
+        const test = line ? line + " " + w : w;
+        if (ctx.measureText(test).width > maxW && line) { out.push(line); line = w; }
+        else line = test;
+      }
+      if (line) out.push(line);
+      return out;
+    };
+    lines = wrap(fontPx);
+    while (lines.length > 3 && fontPx > 20) { fontPx = Math.round(fontPx * 0.88); lines = wrap(fontPx); }
+    if (lines.length > 3) { lines = lines.slice(0, 3); }
+    const lineH = fontPx * 1.08;
+    ctx.save();
+    ctx.translate(margin, c.height - margin);
+    ctx.rotate(-0.03);
+    ctx.font = "900 " + fontPx + "px 'Arial Black', system-ui, sans-serif";
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.lineJoin = "round";
+    ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = fontPx / 6;
+    ctx.shadowOffsetY = fontPx / 12;
+    lines.forEach((ln, i) => {
+      const y = -lineH * (lines.length - 1 - i);
+      ctx.strokeStyle = "#111"; ctx.lineWidth = fontPx / 5;
+      ctx.strokeText(ln, 0, y);
+      ctx.fillStyle = i === lines.length - 1 ? "#ffd60a" : "#ffffff";
+      ctx.fillText(ln, 0, y);
+    });
+    ctx.restore();
+  }
+
+  unlockBtn.addEventListener("click", async () => {
     if (!creationId) return;
+    if (isVideo) {
+      /* Video unlock = re-render at 720p (the free file is 480p and can
+         never be "unlocked" in place). Costs 1 credit, or free with Pro —
+         the same create + unlock two-step as the image tools. */
+      if (!isPro() && state.credits <= 0) { openPricing("unlock"); return; }
+      if (!isPro()) state.credits--;
+      state.unlocked[creationId] = true; persist();
+      unlockBtn.style.display = "none";
+      progress.style.display = "block";
+      try { await runVideoGeneration("hd"); toast("HD unlocked — 720p video 🎉"); }
+      catch (err) {
+        if (!isPro()) { state.credits++; persist(); }
+        status.textContent = "HD render failed: " + err.message + " Your unlock credit was refunded.";
+        status.className = "status-line error";
+        unlockBtn.style.display = "inline-flex";
+      } finally { progress.style.display = "none"; }
+      return;
+    }
     if (isPro()) { state.unlocked[creationId] = true; persist(); renderResult(); unlockBtn.style.display = "none"; toast("Pro active — HD unlocked 🎉"); return; }
     if (state.credits > 0) { state.credits--; state.unlocked[creationId] = true; persist(); renderResult(); unlockBtn.style.display = "none"; toast("HD unlocked — watermark removed 🎉"); return; }
     openPricing("unlock");
   });
 
   downloadBtn.addEventListener("click", () => {
+    if (isVideo && resultVideoUrl) {
+      const a = document.createElement("a");
+      a.href = resultVideoUrl;
+      a.download = "fadlab-" + tool.id + ".mp4";
+      a.target = "_blank"; a.rel = "noopener";
+      a.click();
+      return;
+    }
     const c = renderResult._canvas;
     if (!c) return;
     const a = document.createElement("a");
@@ -439,7 +674,7 @@ function bindTool(tool) {
 
 /* ---------------- Pricing + PayPal ---------------- */
 let selectedPlan = null;
-let paypalCurrency = "AED";
+const paypalCurrency = "USD"; // USD is the only charge currency
 const modal = document.getElementById("pricingModal");
 
 function openPricing(plan) {
@@ -479,16 +714,11 @@ async function renderPayPalButtons() {
   try {
     await loadPayPalSdk(paypalCurrency);
   } catch {
-    if (paypalCurrency === "AED") { // USD fallback if the AED SDK load fails
-      paypalCurrency = "USD";
-      hint.textContent = "PayPal AED unavailable — switching to USD pricing.";
-      return renderPayPalButtons();
-    }
     hint.textContent = "PayPal couldn't load. Check your connection and try again.";
     return;
   }
   const plan = PLANS[selectedPlan];
-  const amount = paypalCurrency === "AED" ? plan.aed : plan.usd;
+  const amount = plan.usd;
   hint.textContent = plan.label + " — " + paypalCurrency + " " + amount.toFixed(2) + " via PayPal:";
   window.paypal.Buttons({
     style: { layout: "vertical", color: "gold", shape: "pill", label: "paypal" },
@@ -525,11 +755,137 @@ function applyPaidPlan(plan, orderId) {
   toast("🎉 " + PLANS[plan].label + " active!" + (orderId ? "" : ""));
 }
 
+/* ---------------- AI Voice (text-to-audio) view ----------------
+   The one tool with no photo: a textarea instead of the uploader.
+   Free tier: up to tool.freeChars characters per creation. Longer text
+   (up to tool.maxChars) is the paid tier — it spends a credit / needs Pro,
+   exactly how HD unlocks gate image quality. No forced spoken watermark. */
+function ttsView(tool) {
+  $app.innerHTML = `
+    <section class="tool-head">
+      <a class="back" href="#/">← All tools</a>
+      <h1><span class="emoji">${tool.emoji}</span>${tool.name}</h1>
+      <p>${tool.hook} Free up to ${tool.freeChars} characters — credits/Pro unlock up to ${tool.maxChars.toLocaleString()}.</p>
+    </section>
+    <div class="tool-inputs">
+      <label class="fld"><span>Your text</span>
+        <textarea id="ttsText" maxlength="${tool.maxChars}" placeholder="Type or paste the text you want spoken…"></textarea>
+      </label>
+      <div class="char-count"><span id="ttsCount">0</span> / ${tool.maxChars.toLocaleString()} characters</div>
+      <label class="fld"><span>Voice</span>
+        <select id="ttsVoice">${tool.voices.map(v => `<option value="${v.id}">${v.label}</option>`).join("")}</select>
+      </label>
+      <label class="fld"><span>Speed</span>
+        <select id="ttsSpeed">
+          <option value="0.85">Slow · 0.85×</option>
+          <option value="1" selected>Normal · 1×</option>
+          <option value="1.15">Fast · 1.15×</option>
+        </select>
+      </label>
+    </div>
+    <div class="preview-wrap" style="display:block">
+      <div class="frame" id="ttsResultFrame" style="display:none"><h4>Your audio</h4>
+        <audio id="ttsAudio" controls></audio>
+      </div>
+      <div class="progress" id="progress"><i></i></div>
+      <p class="status-line" id="statusLine"></p>
+      <div class="actions">
+        <button class="btn btn-cta" id="createBtn">🎙️ Create my voice — free</button>
+        <a class="btn btn-ghost" id="ttsDownload" style="display:none" download="fadlab-voice.mp3">⬇ Download MP3</a>
+      </div>
+      <div id="resultAd" style="display:none">${adSlotHTML("result")}</div>
+    </div>`;
+  bindTts(tool);
+  fillAdSlots();
+  window.scrollTo({ top: 0 });
+}
+
+function bindTts(tool) {
+  const textEl = document.getElementById("ttsText");
+  const countEl = document.getElementById("ttsCount");
+  const status = document.getElementById("statusLine");
+  const progress = document.getElementById("progress");
+  const createBtn = document.getElementById("createBtn");
+  const audio = document.getElementById("ttsAudio");
+  const dl = document.getElementById("ttsDownload");
+  textEl.addEventListener("input", () => { countEl.textContent = textEl.value.length; });
+
+  // Same credit rules as the image tools (duplicated small helpers —
+  // bindTool keeps its own copies for the photo flow).
+  function canAfford() { return isPro() || state.credits > 0 || state.freeLeft > 0; }
+  function spend() {
+    if (isPro()) return "pro";
+    if (state.credits > 0) { state.credits--; persist(); return "credit"; }
+    if (state.freeLeft > 0) { state.freeLeft--; persist(); return "free"; }
+    return null;
+  }
+  function refund(kind) {
+    if (kind === "credit") state.credits++;
+    if (kind === "free") state.freeLeft++;
+    persist();
+  }
+
+  createBtn.addEventListener("click", async () => {
+    const text = textEl.value.trim();
+    if (!text) { toast("Type some text first ✍️"); return; }
+    const paidTier = isPro() || state.credits > 0;
+    if (text.length > tool.freeChars && !paidTier) {
+      openPricing();
+      toast("Free voice is up to " + tool.freeChars + " characters — credits/Pro unlock up to " + tool.maxChars.toLocaleString() + ".");
+      return;
+    }
+    if (!canAfford()) { openPricing(); toast("You're out of free creations — grab credits to keep going."); return; }
+    const kind = spend();
+    createBtn.disabled = true; createBtn.textContent = "⏳ Creating…";
+    progress.style.display = "block";
+    status.textContent = "AI is recording your voice — usually under a minute.";
+    status.className = "status-line";
+    try {
+      const r = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tool: tool.id, text,
+          voice: document.getElementById("ttsVoice").value,
+          speed: parseFloat(document.getElementById("ttsSpeed").value) || 1
+        })
+      });
+      const data = await r.json().catch(() => ({}));
+      if (r.status === 503 && data.code === "AI_NOT_CONFIGURED") {
+        refund(kind);
+        status.innerHTML = "⚠ <b>AI engine not configured yet.</b> The site owner still needs to connect the AI service (server API key). Your credit was refunded — please check back soon.";
+        status.className = "status-line error";
+        return;
+      }
+      if (!r.ok) throw new Error(data.error || ("Request failed (" + r.status + ")"));
+      if (!data.audio) throw new Error("The AI returned no audio. Please try again.");
+      audio.src = data.audio;
+      dl.href = data.audio;
+      document.getElementById("ttsResultFrame").style.display = "block";
+      dl.style.display = "inline-flex";
+      status.textContent = "✅ Done! Press play, or download the MP3.";
+      status.className = "status-line ok";
+      const resultAd = document.getElementById("resultAd");
+      if (resultAd) resultAd.style.display = "block";
+    } catch (err) {
+      refund(kind);
+      status.textContent = "Something went wrong: " + err.message + " Your credit was refunded.";
+      status.className = "status-line error";
+    } finally {
+      progress.style.display = "none";
+      createBtn.disabled = false; createBtn.textContent = "🎙️ Create again";
+    }
+  });
+}
+
 /* ---------------- Router ---------------- */
 function route() {
   const hash = location.hash || "#/";
   const m = hash.match(/^#\/tool\/([\w-]+)/);
-  if (m && toolById(m[1])) toolView(toolById(m[1]));
+  if (m && toolById(m[1])) {
+    const t = toolById(m[1]);
+    if (t.type === "tts") ttsView(t); else toolView(t);
+  }
   else homeView();
   refreshCreditsPill();
 }

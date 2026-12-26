@@ -42,9 +42,9 @@ const ADS = {
   /* House ads — replace each "#" href with the real channel URL
      (see README.md → "Ads" for where these are pasted). */
   house: [
-    { emoji: "⚽", name: "BloopGamerX", line: "eFootball matches, goals & comebacks — daily on YouTube.", href: "#" },
-    { emoji: "🇩🇪", name: "German in Real Life", line: "Learn real German, one everyday situation at a time.", href: "#" },
-    { emoji: "📈", name: "The Trade Gap", line: "60-second trader lessons on Facebook — charts, mistakes, psychology.", href: "#" }
+    { emoji: "⚽", name: "BloopGamerX", line: "eFootball matches, goals & comebacks — daily on YouTube.", href: "https://www.youtube.com/@BloopGamerX" },
+    { emoji: "🇩🇪", name: "German in Real Life", line: "Learn real German, one everyday situation at a time.", href: "https://www.youtube.com/@GermanInRealLifeDaily" },
+    { emoji: "📈", name: "The Trade Gap", line: "60-second trader lessons on Facebook — charts, mistakes, psychology.", href: https://www.facebook.com/profile.php?id=102247605807964" }
   ]
 };
 

@@ -215,8 +215,20 @@ module.exports = async (req, res) => {
     const text = typeof body.text === "string" ? body.text.trim() : "";
     if (!text) return send(res, 400, { error: "Missing 'text'." });
     if (text.length > 5000) return send(res, 413, { error: "Text too long (max 5,000 characters)." });
+    /* The frontend sends friendly voice keys ("deep-man", "wise-woman",
+       "calm-woman", "casual-guy"); MiniMax needs its exact system voice
+       IDs — an unknown ID fails the whole prediction with ModelError
+       E006 "input was invalid" (verified live 2026-12-26). Map here;
+       anything unrecognised falls back to the default voice. */
+    const TTS_VOICE_IDS = {
+      "wise-woman": "Wise_Woman",
+      "deep-man": "Deep_Voice_Man",
+      "calm-woman": "Calm_Woman",
+      "casual-guy": "Casual_Guy"
+    };
+    const voiceId = TTS_VOICE_IDS[body.voice] || body.voice || "Wise_Woman";
     try {
-      const result = await generateTTS({ text, voice: body.voice, speed: body.speed });
+      const result = await generateTTS({ text, voice: voiceId, speed: body.speed });
       return send(res, result.status, result.body);
     } catch (err) {
       return send(res, 502, { error: "AI voice generation failed: " + err.message });

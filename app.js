@@ -738,6 +738,49 @@ function loadPayPalSdk(currency) {
   });
 }
 
+/* Server-side PayPal verification (see /api/verify-paypal.js).
+   After the browser capture, the order is verified on the server before
+   benefits are granted. Returns one of:
+     { ok: true,  fallback: true }  — endpoint answered 501
+        VERIFY_NOT_CONFIGURED (PAYPAL_SECRET not set on the host yet):
+        soft-launch fallback, grant on the browser capture as before.
+     { ok: true,  fallback: false } — verified:true AND the captured
+        amount matches the plan's USD price in PLANS.
+     { ok: false, reason } — verified:false, amount/currency mismatch,
+        or a network / non-501 error: do NOT grant. */
+function paypalAmountMatches(amount, planKey) {
+  const plan = PLANS[planKey];
+  if (!plan || !amount) return false;
+  const got = parseFloat(amount.value);
+  return amount.currency_code === paypalCurrency &&
+    Number.isFinite(got) &&
+    Math.abs(got - plan.usd) < 0.005;
+}
+
+async function verifyPayPalOrder(orderId, planKey) {
+  let res;
+  try {
+    res = await fetch("/api/verify-paypal", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ orderId })
+    });
+  } catch (err) {
+    return { ok: false, reason: "network error (" + (err && err.message ? err.message : "request failed") + ")" };
+  }
+  let body = null;
+  try { body = await res.json(); } catch { /* non-JSON response */ }
+  if (res.status === 501 && body && body.code === "VERIFY_NOT_CONFIGURED") {
+    return { ok: true, fallback: true };
+  }
+  if (res.status === 200 && body && body.verified === true) {
+    if (paypalAmountMatches(body.amount, planKey)) return { ok: true, fallback: false };
+    return { ok: false, reason: "amount/currency mismatch" };
+  }
+  if (res.status === 200 && body) return { ok: false, reason: "order not verified" };
+  return { ok: false, reason: "verification endpoint returned HTTP " + res.status };
+}
+
 async function renderPayPalButtons() {
   const holder = document.getElementById("paypalButtons");
   const hint = document.getElementById("paypalHint");
@@ -750,7 +793,8 @@ async function renderPayPalButtons() {
     hint.textContent = "PayPal couldn't load. Check your connection and try again.";
     return;
   }
-  const plan = PLANS[selectedPlan];
+  const planKey = selectedPlan;
+  const plan = PLANS[planKey];
   const amount = plan.usd;
   hint.textContent = plan.label + " — " + paypalCurrency + " " + amount.toFixed(2) + " via PayPal:";
   window.paypal.Buttons({
@@ -763,12 +807,25 @@ async function renderPayPalButtons() {
     }),
     onApprove: async (data, actions) => {
       const details = await actions.order.capture();
-      /* NOTE: capture is confirmed by PayPal in the browser here. Before
-         scaling paid traffic, switch on server-side verification in
-         /api/verify-paypal.js (needs the PayPal app SECRET as a server env
-         var) and only grant benefits after it returns { verified: true }.
-         See README.md → "PayPal secret verification (pending)". */
-      applyPaidPlan(selectedPlan, details && details.id);
+      const orderId = (details && details.id) || (data && data.orderID) || null;
+      /* Server-side verification: benefits are granted only after
+         /api/verify-paypal confirms the order (verified:true + amount
+         match). Soft-launch fallback: while the host has no
+         PAYPAL_SECRET configured the endpoint answers 501
+         VERIFY_NOT_CONFIGURED and we grant on the browser capture,
+         exactly as before. Any other failure does NOT grant. */
+      statusEl.textContent = "Verifying payment…";
+      statusEl.className = "paypal-status";
+      const verdict = await verifyPayPalOrder(orderId, planKey);
+      if (verdict.fallback) {
+        console.warn("[FadLab] PayPal server-side verification is not configured on the host (VERIFY_NOT_CONFIGURED) — granting on the browser capture confirmation (soft-launch fallback). Set PAYPAL_CLIENT_ID / PAYPAL_SECRET in the host env to enforce server-side verification.");
+      }
+      if (!verdict.ok) {
+        statusEl.textContent = "⚠️ Payment verification failed (" + verdict.reason + "), so " + plan.label + " was NOT activated. If PayPal charged you, please contact support with your order ID: " + (orderId || "unknown") + " and we'll sort it out.";
+        statusEl.className = "paypal-status error";
+        return;
+      }
+      applyPaidPlan(planKey, orderId);
       statusEl.textContent = "✅ Payment complete — " + plan.label + " applied. Thank you!";
       statusEl.className = "paypal-status ok";
       setTimeout(closePricing, 1200);

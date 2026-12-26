@@ -93,36 +93,36 @@ function fillAdSlots() {
 }
 
 const TOOLS = [
-  { id: "pro-headshot", emoji: "💼", name: "AI Pro Headshot", trend: "Most searched",
+  { id: "pro-headshot", cat: "pro", hot: true, emoji: "💼", name: "AI Pro Headshot", trend: "Most searched",
     hook: "A studio headshot for LinkedIn & your CV, from one selfie.",
     prompt: "Transform the person in this photo into a professional corporate studio headshot: neutral grey studio background, soft professional studio lighting, smart business attire (dark blazer and shirt), confident natural expression, LinkedIn and CV ready, photorealistic, keep the face recognisable and true to the person." },
-  { id: "action-figure", emoji: "🦸", name: "AI Action Figure", trend: "Trending #1",
+  { id: "action-figure", cat: "photo", hot: true, emoji: "🦸", name: "AI Action Figure", trend: "Trending #1",
     hook: "You, as a collectible action figure in the box.",
     prompt: "Turn the person in this photo into a premium collectible action figure inside retail toy packaging, studio product lighting, ultra detailed, keep the face recognisable." },
-  { id: "hug-younger-self", emoji: "🤗", name: "Hug My Younger Self", trend: "Viral", twoPhotos: true,
+  { id: "hug-younger-self", cat: "photo", hot: true, emoji: "🤗", name: "Hug My Younger Self", trend: "Viral", twoPhotos: true,
     secondLabel: "Your childhood photo", secondHook: "Add a photo of you as a child.",
     hook: "You today, hugging you as a kid. Bring tissues.",
     prompt: "Create a warm, nostalgic polaroid-style photograph of the adult in the first input image warmly hugging the child in the second input image — the same person as a young child. Soft warm light, gentle smiles, tender family moment, both faces clearly recognisable as the same person at two different ages, photorealistic." },
-  { id: "future-baby", emoji: "👶", name: "AI Baby Generator", trend: "Hot", twoPhotos: true,
+  { id: "future-baby", cat: "photo", hot: true, emoji: "👶", name: "AI Baby Generator", trend: "Hot", twoPhotos: true,
     secondLabel: "Partner's photo", secondHook: "Add the other parent's photo.",
     hook: "What would your baby look like? Find out.",
     prompt: "Create a photorealistic portrait of the baby the two people in the two input photos might have together: a cute newborn baby naturally blending both parents' features and skin tones, soft studio light, cream blanket, gentle expression, photorealistic." },
-  { id: "yearbook-90s", emoji: "🎓", name: "90s Yearbook", trend: null,
+  { id: "yearbook-90s", cat: "photo", emoji: "🎓", name: "90s Yearbook", trend: null,
     hook: "Your 1990s school yearbook portrait, laser backdrop and all.",
     prompt: "Turn the person in this photo into a 1990s school yearbook portrait: mottled blue-grey laser-style studio backdrop, period 1990s hairstyle and outfit (denim or plaid), soft studio lighting, slightly faded film print look, classic yearbook framing, keep the face recognisable." },
-  { id: "pixar-me", emoji: "🌟", name: "Pixar Me", trend: null,
+  { id: "pixar-me", cat: "photo", hot: true, emoji: "🌟", name: "Pixar Me", trend: null,
     hook: "You, as a big-screen 3D animation star.",
     prompt: "Turn the person in this photo into a Pixar-style 3D animated character portrait: big expressive eyes, smooth stylised 3D rendering, warm cinematic lighting, playful colourful background, keep the face recognisable as the same person." },
-  { id: "old-money", emoji: "💎", name: "Old Money Portrait", trend: null,
+  { id: "old-money", cat: "photo", emoji: "💎", name: "Old Money Portrait", trend: null,
     hook: "Quiet luxury. Timeless, elegant, expensive-looking you.",
     prompt: "Turn the person in this photo into an elegant 'old money' aesthetic portrait: classic tailored neutral-toned outfit, refined countryside manor or wood-panelled library setting, soft natural light, understated luxury, timeless and tasteful, keep the face recognisable." },
-  { id: "magazine-cover", emoji: "📰", name: "Magazine Cover Star", trend: null,
+  { id: "magazine-cover", cat: "photo", emoji: "📰", name: "Magazine Cover Star", trend: null,
     hook: "Cover star energy — glamour shot, your name in lights.",
     prompt: "Put the person in this photo on the cover of a glossy lifestyle magazine as the star: glamorous studio lighting, stylish outfit, bold cover composition with clean empty space at the top of the frame, absolutely no text, letters or logos in the image, keep the face recognisable." },
-  { id: "mini-me", emoji: "🤏", name: "Mini-Me", trend: null,
+  { id: "mini-me", cat: "photo", emoji: "🤏", name: "Mini-Me", trend: null,
     hook: "A tiny chibi you, sitting on your own shoulder.",
     prompt: "Create a fun photorealistic photo of the person in this photo with a tiny chibi version of themselves sitting on their own shoulder: the mini version has a big head, tiny body, and the same face and outfit, the person smiling at their mini-me, bright natural light, keep both faces recognisable." },
-  { id: "thumbnail-maker", emoji: "🖼️", name: "AI Thumbnail Maker", trend: "New", needsTitle: true,
+  { id: "thumbnail-maker", cat: "pro", hot: true, emoji: "🖼️", name: "AI Thumbnail Maker", trend: "New", needsTitle: true,
     hook: "A click-magnet YouTube thumbnail with YOUR title on it.",
     /* NOTE: the model is told to produce NO text — image models garble
        lettering. The exact title the user typed is composited onto the
@@ -134,14 +134,14 @@ const TOOLS = [
       { id: "money", label: "💰 Business / Money", prompt: "Style: business and money — confident expression, city skyline with rising chart shapes in the background, gold and green accents, luxury feel." },
       { id: "vlog", label: "📹 Vlog", prompt: "Style: vlog — bright lifestyle background, travel and daily-life energy, warm sunlight, cheerful inviting mood." }
     ] },
-  { id: "hug-video", emoji: "🎬", name: "AI Hug Video", trend: "New", type: "video",
+  { id: "hug-video", cat: "video", hot: true, emoji: "🎬", name: "AI Hug Video", trend: "New", type: "video",
     uploadNote: "Tip: use one photo that already includes both people — the video animates that photo.",
     hook: "Your photo comes alive: a warm, real hug in motion.",
     prompt: "The people in the photo turn toward each other and share a warm, natural hug, smiling with gentle realistic motion, soft camera movement, photorealistic video." },
-  { id: "baby-dance", emoji: "💃", name: "AI Baby Dance Video", trend: "New", type: "video",
+  { id: "baby-dance", cat: "video", hot: true, emoji: "💃", name: "AI Baby Dance Video", trend: "New", type: "video",
     hook: "Your baby photo, dancing. Maximum cute, maximum shares.",
     prompt: "The baby in the photo dances happily to an upbeat rhythm: bouncing gently, waving arms and giggling, cute and joyful, soft camera movement, photorealistic video." },
-  { id: "ai-voice", emoji: "🎙️", name: "AI Voice (Text to Audio)", trend: "New", type: "tts",
+  { id: "ai-voice", cat: "audio", hot: true, emoji: "🎙️", name: "AI Voice (Text to Audio)", trend: "New", type: "tts",
     hook: "Type it — hear it spoken in a natural AI voice. MP3 download included.",
     freeChars: 500, maxChars: 5000,
     voices: [
@@ -150,19 +150,19 @@ const TOOLS = [
       { id: "Calm_Woman", label: "Calm Woman · female" },
       { id: "Casual_Guy", label: "Casual Guy · male" }
     ] },
-  { id: "anime-hero", emoji: "⚔️", name: "Anime Hero", trend: "Hot",
+  { id: "anime-hero", cat: "photo", emoji: "⚔️", name: "Anime Hero", trend: "Hot",
     hook: "Your anime protagonist era starts now.",
     prompt: "Reimagine the person in this photo as a shonen anime hero, dynamic pose, dramatic energy aura, cinematic anime film still, keep the face recognisable." },
-  { id: "cartoon-me", emoji: "🎨", name: "Cartoon Me", trend: null,
+  { id: "cartoon-me", cat: "photo", emoji: "🎨", name: "Cartoon Me", trend: null,
     hook: "A big-screen cartoon version of you.",
     prompt: "Turn the person in this photo into a polished 3D animated-film character, expressive, soft studio lighting, keep the face recognisable." },
-  { id: "chibi-avatar", emoji: "🧸", name: "Chibi Avatar", trend: null,
+  { id: "chibi-avatar", cat: "photo", emoji: "🧸", name: "Chibi Avatar", trend: null,
     hook: "Impossibly cute. unmistakably you.",
     prompt: "Turn the person in this photo into an adorable chibi avatar sticker, big head, tiny body, pastel background, keep the face recognisable." },
-  { id: "movie-poster", emoji: "🎬", name: "Movie Poster", trend: "Featured",
+  { id: "movie-poster", cat: "photo", emoji: "🎬", name: "Movie Poster", trend: "Featured",
     hook: "Your name above the title. Opening weekend.",
     prompt: "Put the person in this photo on an epic Hollywood movie poster as the lead star, dramatic lighting, blockbuster composition, keep the face recognisable." },
-  { id: "roast-me", emoji: "🔥", name: "AI Roast Me", trend: "Viral",
+  { id: "roast-me", cat: "photo", emoji: "🔥", name: "AI Roast Me", trend: "Viral",
     hook: "A brutally funny roast, written from your photo.",
     prompt: "Write a short, playful, clean roast (3-4 lines) of the person in this photo based only on visible, harmless details (outfit, pose, expression, setting). No insults about protected traits, body, race, religion or appearance fundamentals." }
 ];
@@ -223,9 +223,23 @@ function shrinkDataURL(dataUrl, maxPx = 1024) {
 }
 
 /* ---------------- Views ---------------- */
+/* Category filter tabs above the tool grid. "trending" is a curated view
+   (tools flagged hot: true), not a stored category — every tool has exactly
+   one primary cat: "photo" | "video" | "audio" | "pro". */
+const CATS = [
+  { id: "trending", label: "🔥 Trending" },
+  { id: "photo", label: "📸 Photo" },
+  { id: "video", label: "🎬 Video" },
+  { id: "audio", label: "🎙️ Audio" },
+  { id: "pro", label: "💼 Pro" }
+];
+function toolInCat(t, cat) { return cat === "trending" ? !!t.hot : t.cat === cat; }
+
 function homeView() {
+  const tabs = CATS.map((c, i) => `
+      <button class="tab${i === 0 ? " active" : ""}" data-tab="${c.id}" role="tab" aria-selected="${i === 0}">${c.label}</button>`).join("");
   const cards = TOOLS.map(t => `
-    <a class="card" href="#/tool/${t.id}">
+    <a class="card" href="#/tool/${t.id}" data-cat="${t.cat}"${t.hot ? ' data-hot="1"' : ""}>
       ${t.trend ? `<span class="trend">${t.trend}</span>` : ""}
       <div class="emoji">${t.emoji}</div>
       <h3>${t.name}</h3><p>${t.hook}</p>
@@ -256,6 +270,8 @@ function homeView() {
     ${adSlotHTML("home")}
     <h2 class="section-title">Pick your fad</h2>
     <p class="section-sub">Most tools work from a single photo — a couple ask for two (they say so on the tool page).</p>
+    <div class="tabs" role="tablist" aria-label="Filter tools by category">${tabs}
+    </div>
     <div class="grid">${cards}</div>
     <h2 class="section-title">How it works</h2>
     <div class="how">
@@ -267,6 +283,23 @@ function homeView() {
     <footer>FadLab · fadlab.vip<br>Free creations include a FadLab watermark. AI results are artistic interpretations, generated on demand.</footer>`;
   const ba = document.getElementById("baSlider");
   ba.querySelector("input").addEventListener("input", e => ba.style.setProperty("--pos", e.target.value + "%"));
+  /* Category tabs: instant client-side filter, no reload. Default view is
+     Trending (hot-flagged tools only). Card links/behaviour are untouched —
+     filtering only toggles each card's display. */
+  const applyCat = cat => {
+    document.querySelectorAll(".tab").forEach(b => {
+      const on = b.dataset.tab === cat;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll(".grid .card").forEach(card => {
+      const t = toolById(card.getAttribute("href").slice("#/tool/".length));
+      card.style.display = t && toolInCat(t, cat) ? "" : "none";
+    });
+  };
+  document.querySelectorAll(".tab").forEach(b =>
+    b.addEventListener("click", () => applyCat(b.dataset.tab)));
+  applyCat("trending");
   bindStartButtons();
   fillAdSlots();
 }

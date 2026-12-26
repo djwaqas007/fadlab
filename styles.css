@@ -58,6 +58,11 @@ main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 18px}
 /* Tool grid */
 .section-title{font-size:26px;font-weight:900;margin:42px 0 6px;letter-spacing:-.5px}
 .section-sub{color:var(--muted);margin-bottom:20px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;font-weight:800;font-size:14px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 16px;transition:color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.tab:hover{border-color:var(--violet);color:var(--text)}
+.tab.active{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(255,46,166,.30)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-decoration:none;display:block;transition:transform .15s ease,border-color .15s ease;position:relative;overflow:hidden}
 .card:hover{transform:translateY(-3px);border-color:var(--violet)}

@@ -28,7 +28,9 @@ const server = http.createServer(async (req, res) => {
     return;
   }
   let p = url.pathname === "/" ? "/index.html" : url.pathname;
-  const file = path.join(ROOT, p);
+  let file = path.join(ROOT, p);
+  /* Mirror Vercel cleanUrls: /ai-pro-headshot serves ai-pro-headshot.html. */
+  if (!fs.existsSync(file) && !path.extname(p)) file = path.join(ROOT, p + ".html");
   if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
     res.writeHead(404, { "Content-Type": "text/plain" }); return res.end("Not found");
   }

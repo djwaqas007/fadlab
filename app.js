@@ -164,8 +164,101 @@ const TOOLS = [
     prompt: "Put the person in this photo on an epic Hollywood movie poster as the lead star, dramatic lighting, blockbuster composition, keep the face recognisable." },
   { id: "roast-me", cat: "photo", emoji: "🔥", name: "AI Roast Me", trend: "Viral",
     hook: "A brutally funny roast, written from your photo.",
-    prompt: "Write a short, playful, clean roast (3-4 lines) of the person in this photo based only on visible, harmless details (outfit, pose, expression, setting). No insults about protected traits, body, race, religion or appearance fundamentals." }
+    prompt: "Write a short, playful, clean roast (3-4 lines) of the person in this photo based only on visible, harmless details (outfit, pose, expression, setting). No insults about protected traits, body, race, religion or appearance fundamentals." },
+  { id: "hairstyle-changer", cat: "photo", hot: true, emoji: "💇", name: "AI Hairstyle Changer", trend: "New",
+    hook: "Try the haircut before you commit to the scissors.",
+    prompt: "Change only the hairstyle of the person in this photo. Keep the face, skin, expression, clothes and background exactly the same, photorealistic, salon-quality result.",
+    styleOptions: [
+      { id: "buzz", label: "✂️ Buzz Cut", prompt: "New hairstyle: a clean short buzz cut." },
+      { id: "long-waves", label: "🌊 Long & Wavy", prompt: "New hairstyle: long, flowing wavy hair with natural volume." },
+      { id: "sleek-bob", label: "💁 Sleek Bob", prompt: "New hairstyle: a sleek chin-length bob cut." },
+      { id: "curly", label: "🌀 Curly Volume", prompt: "New hairstyle: big, voluminous natural curls." },
+      { id: "fade", label: "🔥 Skin Fade", prompt: "New hairstyle: a sharp modern skin fade with a textured top." },
+      { id: "bald", label: "🧑‍🦲 Clean Bald", prompt: "New hairstyle: a completely clean-shaven bald head." }
+    ] },
+  { id: "outfit-changer", cat: "photo", emoji: "👔", name: "AI Outfit Changer", trend: "New",
+    hook: "New outfit, same you — no shopping trip required.",
+    prompt: "Change only the outfit of the person in this photo. Keep the face, hairstyle, pose and background exactly the same, photorealistic, natural fit, realistic fabric texture and folds.",
+    styleOptions: [
+      { id: "suit", label: "🤵 Sharp Suit", prompt: "New outfit: an elegant tailored dark suit with a crisp shirt." },
+      { id: "streetwear", label: "🧢 Streetwear", prompt: "New outfit: trendy streetwear — oversized hoodie, cargo trousers and sneakers." },
+      { id: "traditional", label: "🕌 Traditional", prompt: "New outfit: elegant traditional attire with fine embroidery detail." },
+      { id: "sporty", label: "🏃 Sporty", prompt: "New outfit: modern athletic sportswear, fitted and energetic." },
+      { id: "glam", label: "✨ Red Carpet Glam", prompt: "New outfit: glamorous red-carpet evening wear with a luxurious finish." }
+    ] },
+  { id: "photo-restore", cat: "photo", emoji: "🖼️", name: "Restore Old Photo", trend: null,
+    hook: "Bring faded, damaged family photos back to life — in colour.",
+    prompt: "Restore this old photograph: repair scratches, tears, stains and fading, sharpen the details, remove noise and grain, and colourise it naturally with realistic colours. Keep the people, clothes and scene exactly the same, photorealistic." },
+  { id: "bg-changer", cat: "photo", emoji: "🌅", name: "AI Background Changer", trend: null,
+    hook: "Same you, whole new world behind you.",
+    prompt: "Replace the background of this photo. Keep the person exactly the same — same face, hair, clothes and pose — with natural lighting and realistic shadows that match the new scene, photorealistic.",
+    styleOptions: [
+      { id: "beach", label: "🏖️ Tropical Beach", prompt: "New background: a sunny tropical beach with palm trees and turquoise sea." },
+      { id: "city-night", label: "🌃 City Night", prompt: "New background: a neon-lit city street at night with bokeh lights." },
+      { id: "studio", label: "🎙️ Pro Studio", prompt: "New background: a clean professional photo studio with a soft gradient backdrop." },
+      { id: "mountains", label: "🏔️ Mountains", prompt: "New background: majestic mountain peaks at golden hour." },
+      { id: "cafe", label: "☕ Cosy Café", prompt: "New background: a warm, cosy café interior with soft window light." }
+    ] },
+  { id: "superhero-portrait", cat: "photo", emoji: "⚡", name: "Superhero Portrait", trend: null,
+    hook: "Cape. City. Hero lighting. Your superhero debut.",
+    prompt: "Turn the person in this photo into a superhero movie character: heroic pose, flowing cape and a detailed armoured costume in deep blue and silver, city skyline at dusk behind them, cinematic hero lighting, photorealistic, keep the face recognisable. Absolutely no text, letters or logos in the image." },
+  { id: "wedding-portrait", cat: "photo", hot: true, emoji: "💍", name: "Wedding Couple Portrait", trend: "New", twoPhotos: true,
+    secondLabel: "Partner's photo", secondHook: "Add your partner's photo.",
+    hook: "The wedding portrait you never got — in one click.",
+    prompt: "Create a photorealistic, elegant wedding portrait of the two people in the two input photos as a married couple: classic wedding attire (white gown and dark suit), a romantic garden venue with soft golden light, gentle smiles, both faces clearly recognisable, timeless and tasteful." },
+  { id: "passport-photo", cat: "pro", hot: true, emoji: "🪪", name: "Passport & ID Photo", trend: "Useful",
+    hook: "A clean, ID-ready photo: plain background, even light.",
+    prompt: "Turn this photo into a clean passport / ID photo: plain light-grey background, even frontal lighting with no harsh shadows, head and shoulders centred and straight, neutral expression, natural colours, sharp focus. Keep the face exactly recognisable and natural-looking, photorealistic." },
+  { id: "pet-portrait", cat: "photo", emoji: "🐾", name: "Pet Portrait", trend: null,
+    hook: "Your pet, painted like royalty.",
+    prompt: "Turn the pet in this photo into a majestic royal oil-painting style portrait: the pet wearing an elegant renaissance royal outfit, regal pose, rich dark background, classic painted texture, keep the pet's face, fur colour and markings recognisable." },
+  { id: "new-year-portrait", cat: "photo", hot: true, emoji: "🎆", name: "New Year 2027 Portrait", trend: "Seasonal",
+    hook: "Ring in 2027 with a golden celebration portrait.",
+    prompt: "Turn the person in this photo into a glamorous New Year 2027 celebration portrait: elegant party outfit, golden confetti and soft fireworks bokeh in the background, warm festive lighting, joyful confident expression, photorealistic, keep the face recognisable." },
+  { id: "tattoo-tryon", cat: "photo", emoji: "🖋️", name: "Tattoo Try-On", trend: null,
+    hook: "See the ink on your skin before it is forever.",
+    prompt: "Add a realistic tattoo to the person in this photo, inked naturally on the skin and following the body's contours and lighting. Keep everything else in the photo exactly the same, photorealistic.",
+    styleOptions: [
+      { id: "minimal-line", label: "〰️ Minimal Line (forearm)", prompt: "Tattoo: a small, fine minimal line-art tattoo on the inner forearm." },
+      { id: "tribal-sleeve", label: "🔱 Tribal Sleeve", prompt: "Tattoo: a bold black tribal full-sleeve tattoo covering one arm." },
+      { id: "dragon", label: "🐉 Dragon (upper arm)", prompt: "Tattoo: a detailed Japanese dragon tattoo wrapping the upper arm." },
+      { id: "floral", label: "🌸 Floral (shoulder)", prompt: "Tattoo: a delicate floral tattoo with fine shading across the shoulder." }
+    ] }
 ];
+
+/* Landing-page slug per tool — each tool has a static SEO page at
+   /<slug> (generated by generate-tool-pages.js); homepage cards link
+   there, and each landing page's CTA opens the tool below. */
+const TOOL_PAGES = {
+  "pro-headshot": "ai-pro-headshot",
+  "action-figure": "ai-action-figure",
+  "hug-younger-self": "hug-my-younger-self",
+  "future-baby": "ai-baby-generator",
+  "yearbook-90s": "90s-yearbook-ai",
+  "pixar-me": "pixar-me",
+  "old-money": "old-money-portrait",
+  "magazine-cover": "ai-magazine-cover",
+  "mini-me": "mini-me",
+  "thumbnail-maker": "ai-thumbnail-maker",
+  "hug-video": "ai-hug-video",
+  "baby-dance": "ai-baby-dance-video",
+  "ai-voice": "ai-voice-generator",
+  "anime-hero": "anime-hero",
+  "cartoon-me": "cartoon-me",
+  "chibi-avatar": "chibi-avatar-maker",
+  "movie-poster": "ai-movie-poster",
+  "roast-me": "ai-roast-me",
+  "hairstyle-changer": "ai-hairstyle-changer",
+  "outfit-changer": "ai-outfit-changer",
+  "photo-restore": "restore-old-photo",
+  "bg-changer": "ai-background-changer",
+  "superhero-portrait": "ai-superhero-portrait",
+  "wedding-portrait": "ai-wedding-portrait",
+  "passport-photo": "passport-photo-maker",
+  "pet-portrait": "ai-pet-portrait",
+  "new-year-portrait": "new-year-portrait-ai",
+  "tattoo-tryon": "tattoo-try-on"
+};
 
 /* ---------------- State (localStorage) ---------------- */
 const store = {
@@ -239,7 +332,7 @@ function homeView() {
   const tabs = CATS.map((c, i) => `
       <button class="tab${i === 0 ? " active" : ""}" data-tab="${c.id}" role="tab" aria-selected="${i === 0}">${c.label}</button>`).join("");
   const cards = TOOLS.map(t => `
-    <a class="card" href="#/tool/${t.id}" data-cat="${t.cat}"${t.hot ? ' data-hot="1"' : ""}>
+    <a class="card" href="/${TOOL_PAGES[t.id]}" data-tool="${t.id}" data-cat="${t.cat}"${t.hot ? ' data-hot="1"' : ""}>
       ${t.trend ? `<span class="trend">${t.trend}</span>` : ""}
       <div class="emoji">${t.emoji}</div>
       <h3>${t.name}</h3><p>${t.hook}</p>
@@ -279,6 +372,8 @@ function homeView() {
       <div class="step"><b>2. Get your creation free</b><p>Free results carry a small FadLab watermark and are web-resolution. Share them anywhere.</p></div>
       <div class="step"><b>3. Unlock HD from $2.99</b><p>Pay with PayPal to remove the watermark and download full HD. Credits pack: $7.99 for 20. Pro: $9.99 for 30 days.</p></div>
     </div>
+    <h2 class="section-title">Every FadLab tool</h2>
+    <nav class="tool-links">${TOOLS.map(t => `<a href="/${TOOL_PAGES[t.id]}">${t.emoji} ${t.name}</a>`).join("")}</nav>
     ${adSlotHTML("footer")}
     <footer>FadLab · fadlab.vip<br>Free creations include a FadLab watermark. AI results are artistic interpretations, generated on demand.</footer>`;
   const ba = document.getElementById("baSlider");
@@ -293,7 +388,7 @@ function homeView() {
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
     document.querySelectorAll(".grid .card").forEach(card => {
-      const t = toolById(card.getAttribute("href").slice("#/tool/".length));
+      const t = toolById(card.dataset.tool);
       card.style.display = t && toolInCat(t, cat) ? "" : "none";
     });
   };
@@ -325,14 +420,16 @@ function toolView(tool) {
       <p>${tool.secondHook || "Add the second photo."} JPG or PNG · Clear and front-facing works best</p>
       <input type="file" id="fileInput2" accept="image/*" hidden>
     </div>` : ""}
-    ${tool.needsTitle ? `
+    ${(tool.needsTitle || tool.styleOptions) ? `
     <div class="tool-inputs">
+      ${tool.needsTitle ? `
       <label class="fld"><span>Your thumbnail title — drawn on the image exactly as typed</span>
         <input type="text" id="thumbTitle" maxlength="40" placeholder="e.g. I TRIED IT FOR 30 DAYS!" autocomplete="off">
-      </label>
+      </label>` : ""}
+      ${tool.styleOptions ? `
       <label class="fld"><span>Style</span>
-        <select id="thumbStyle">${tool.styleOptions.map(o => `<option value="${o.id}">${o.label}</option>`).join("")}</select>
-      </label>
+        <select id="styleSelect">${tool.styleOptions.map(o => `<option value="${o.id}">${o.label}</option>`).join("")}</select>
+      </label>` : ""}
     </div>` : ""}
     <div class="preview-wrap" id="previewWrap">
       <div class="preview-grid">
@@ -485,8 +582,10 @@ function bindTool(tool) {
       const t = document.getElementById("thumbTitle").value.trim();
       if (!t) { toast("Type your thumbnail title first ✍️"); return; }
       thumbTitle = t;
-      const sel = document.getElementById("thumbStyle");
-      const opt = tool.styleOptions.find(o => o.id === sel.value) || tool.styleOptions[0];
+    }
+    if (tool.styleOptions) {
+      const sel = document.getElementById("styleSelect");
+      const opt = tool.styleOptions.find(o => o.id === (sel && sel.value)) || tool.styleOptions[0];
       effectivePrompt = tool.prompt + " " + opt.prompt;
     }
     if (!canAfford()) { openPricing(); toast("You're out of free creations — grab credits to keep going."); return; }

@@ -413,8 +413,9 @@ function pageHTML(p, related) {
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="https://fadlab.vip/assets/icon.svg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://fadlab.vip/assets/og-image.jpg">
+<meta name="twitter:image" content="https://fadlab.vip/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.title)}">
 <meta name="twitter:description" content="${esc(p.desc)}">
 <meta name="theme-color" content="#0a0a14">
@@ -456,7 +457,7 @@ ${faqHTML}
   <div class="more-grid">
 ${relHTML}
   </div>
-  <footer>FadLab · fadlab.vip<br>Free creations include a FadLab watermark. AI results are artistic interpretations, generated on demand.</footer>
+  <footer>FadLab · fadlab.vip<br>Free creations include a FadLab watermark. AI results are artistic interpretations, generated on demand.<br><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund-policy">Refunds</a></footer>
 </main>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
@@ -489,7 +490,8 @@ function main() {
   });
 
   const urls = [{ loc: SITE + "/", changefreq: "daily", priority: "1.0" }]
-    .concat(PAGES.map(p => ({ loc: SITE + "/" + p.slug, changefreq: "weekly", priority: "0.8" })));
+    .concat(PAGES.map(p => ({ loc: SITE + "/" + p.slug, changefreq: "weekly", priority: "0.8" })))
+    .concat(["privacy", "terms", "refund-policy"].map(s => ({ loc: SITE + "/" + s, changefreq: "monthly", priority: "0.3" })));
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join("\n") +
     `\n</urlset>\n`;

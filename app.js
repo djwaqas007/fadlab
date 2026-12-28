@@ -375,7 +375,7 @@ function homeView() {
     <h2 class="section-title">Every FadLab tool</h2>
     <nav class="tool-links">${TOOLS.map(t => `<a href="/${TOOL_PAGES[t.id]}">${t.emoji} ${t.name}</a>`).join("")}</nav>
     ${adSlotHTML("footer")}
-    <footer>FadLab · fadlab.vip<br>Free creations include a FadLab watermark. AI results are artistic interpretations, generated on demand.</footer>`;
+    <footer>FadLab · fadlab.vip<br>Free creations include a FadLab watermark. AI results are artistic interpretations, generated on demand.<br><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund-policy">Refunds</a></footer>`;
   const ba = document.getElementById("baSlider");
   ba.querySelector("input").addEventListener("input", e => ba.style.setProperty("--pos", e.target.value + "%"));
   /* Category tabs: instant client-side filter, no reload. Default view is
